@@ -24,7 +24,7 @@ async def start(ctx):
         await ctx.send("""Merhaba! Hoş geldiniz! Başarılı bir şekilde kaydoldunuz! Her dakika yeni resimler alacaksınız ve bunları elde etme şansınız olacak! Bunu yapmak için “Al!” butonuna tıklamanız gerekiyor! Sadece “Al!” butonuna tıklayan ilk üç kullanıcı resmi alacaktır! =)""")
 
 # Resim göndermek için zamanlanmış bir görev
-@tasks.loop(minutes=1)
+@tasks.loop(minutes=0.3)
 async def send_message():
     for user_id in manager.get_users():
         prize_id, img = manager.get_random_prize()[:2]
